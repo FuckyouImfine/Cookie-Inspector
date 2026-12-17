@@ -1,0 +1,45 @@
+# 环境变量与密钥
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+
+# 日志与临时文件
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+
+# 依赖与打包产物
+node_modules/
+dist/
+build/
+*.zip
+*.crx
+*.xpi
+
+# 操作系统与编辑器
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.code-workspace
+
+# 浏览器用户配置与本地缓存（禁止提交）
+user-data/
+profile/
+.cache/
+**/Cookies
+**/Local State
+**/Login Data
+**/History
+
+# 本地 Cookie 导出文件
+cookies*.txt
+cookies*.json
+*.cookie

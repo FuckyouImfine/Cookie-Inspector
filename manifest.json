@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "Cookie Inspector - Douyin & Xiaohongshu",
+  "version": "2.3.0",
+  "description": "小红书每次点击时按参考项目逐域名调用 cookies API 获取；抖音捕获实际请求中包含 odin_tt 的 Cookie 请求头。",
+  "permissions": [
+    "cookies",
+    "storage",
+    "webRequest"
+  ],
+  "host_permissions": [
+    "*://*.xiaohongshu.com/*",
+    "*://*.douyin.com/*"
+  ],
+  "icons": {
+    "16": "icon/icon16.png",
+    "32": "icon/icon32.png",
+    "48": "icon/icon48.png",
+    "64": "icon/icon64.png",
+    "128": "icon/icon128.png",
+    "256": "icon/icon256.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Cookie Inspector",
+    "default_icon": {
+      "16": "icon/icon16.png",
+      "32": "icon/icon32.png",
+      "48": "icon/icon48.png",
+      "64": "icon/icon64.png",
+      "128": "icon/icon128.png",
+      "256": "icon/icon256.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+   <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1" />
+      <title>Cookie Inspector</title>
+      <link rel="icon" type="image/png" sizes="32x32" href="icon/icon32.png" />
+      <link rel="icon" type="image/png" sizes="16x16" href="icon/icon16.png" />
+      <link rel="stylesheet" href="popup.css" />
+   </head>
+   <body>
+      <main class="app">
+         <header class="hero">
+            <div class="hero-top">
+               <span class="brand">
+                  <img
+                     class="brand-icon"
+                     src="icon/icon32.png"
+                     alt=""
+                     aria-hidden="true"
+                  />
+                  Cookie Inspector
+               </span>
+               <span class="version">v2.3</span>
+            </div>
+            <h1>Cookie 提取工具</h1>
+            <p class="subtitle"
+               >小红书：实时查询 Cookie 存储区　·　抖音：捕获真实请求的 Cookie</p
+            >
+         </header>
+
+         <div class="platforms" role="tablist" aria-label="选择平台">
+            <button
+               id="xhsBtn"
+               class="platform active"
+               type="button"
+               role="tab"
+               aria-selected="true"
+            >
+               <span class="mark xhs"><img src="xhs.png" alt="小红书" /></span>
+               <span class="platform-text"
+                  ><b>小红书</b><small>已保存的 Cookie</small></span
+               >
+            </button>
+            <button
+               id="dyBtn"
+               class="platform"
+               type="button"
+               role="tab"
+               aria-selected="false"
+            >
+               <span class="mark dy"><img src="dy.png" alt="抖音" /></span>
+               <span class="platform-text"
+                  ><b>抖音</b><small>真实请求中的 Cookie</small></span
+               >
+            </button>
+         </div>
+
+         <section id="xhsActions" class="actions">
+            <button id="getCookieBtn" class="primary" type="button"
+               >获取小红书 Cookie</button
+            >
+         </section>
+
+         <section id="dyActions" class="actions" hidden>
+            <div class="actions-row">
+               <button id="startCaptureBtn" class="primary" type="button"
+                  >开始监听抖音请求</button
+               >
+               <button id="stopCaptureBtn" class="secondary" type="button"
+                  >停止监听</button
+               >
+            </div>
+         </section>
+
+         <p id="douyinHint" class="hint" hidden
+            >开始监听后，切到抖音随便打开一个作品评论区，带
+            <code>odin_tt</code> 的请求会被自动抓取。</p
+         >
+
+         <section class="panel">
+            <div class="result-head">
+               <label for="cookieResult">Cookie 内容</label>
+               <span id="cookieCount" class="count">尚未获取</span>
+            </div>
+            <div class="editor">
+               <textarea
+                  id="cookieResult"
+                  spellcheck="false"
+                  placeholder="获取或捕获到的 Cookie 会显示在这里"
+               ></textarea>
+            </div>
+            <button id="copyBtn" class="copy-btn" type="button"
+               >复制 Cookie 字符串</button
+            >
+         </section>
+
+         <div class="status-row">
+            <span class="status-dot" aria-hidden="true"></span>
+            <p id="status" class="status" role="status"
+               >请确认当前 Chrome 已登录对应平台。</p
+            >
+         </div>
+
+         <footer class="privacy">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+               <path
+                  d="M12 3 5 6v5c0 4.4 3 8.2 7 9.6 4-1.4 7-5.2 7-9.6V6l-7-3Z"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linejoin="round"
+               />
+               <path
+                  d="m9 12 2.1 2.1L15.2 10"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+               />
+            </svg>
+            <span
+               >全部在本地处理。抖音结果仅保留在本次会话，请勿分享
+               Cookie。</span
+            >
+         </footer>
+      </main>
+      <script src="popup.js"></script>
+   </body>
+</html>
