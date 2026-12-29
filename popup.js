@@ -1,7 +1,9 @@
 document.addEventListener("DOMContentLoaded", () => {
   const xhsBtn = document.getElementById("xhsBtn");
   const dyBtn = document.getElementById("dyBtn");
-  const getBtn = document.getElementById("getCookieBtn");
+  const ksBtn = document.getElementById("ksBtn");
+  const xhsGetBtn = document.getElementById("getCookieBtn");
+  const ksGetBtn = document.getElementById("ksGetCookieBtn");
   const startBtn = document.getElementById("startCaptureBtn");
   const stopBtn = document.getElementById("stopCaptureBtn");
   const result = document.getElementById("cookieResult");
@@ -16,8 +18,13 @@ document.addEventListener("DOMContentLoaded", () => {
     platform = next;
     xhsBtn.classList.toggle("active", next === "xiaohongshu");
     dyBtn.classList.toggle("active", next === "douyin");
+    ksBtn.classList.toggle("active", next === "kuaishou");
+    xhsBtn.setAttribute("aria-selected", String(next === "xiaohongshu"));
+    dyBtn.setAttribute("aria-selected", String(next === "douyin"));
+    ksBtn.setAttribute("aria-selected", String(next === "kuaishou"));
     document.getElementById("xhsActions").hidden = next !== "xiaohongshu";
     document.getElementById("dyActions").hidden = next !== "douyin";
+    document.getElementById("ksActions").hidden = next !== "kuaishou";
     hint.hidden = next !== "douyin";
     result.value = "";
     count.textContent = "尚未获取";
@@ -29,12 +36,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
   xhsBtn.addEventListener("click", () => selectPlatform("xiaohongshu"));
   dyBtn.addEventListener("click", () => selectPlatform("douyin"));
+  ksBtn.addEventListener("click", () => selectPlatform("kuaishou"));
 
   chrome.tabs.query({ active: true, currentWindow: true }, tabs => {
     try {
       const host = new URL(tabs?.[0]?.url).hostname.toLowerCase();
       if (host === "douyin.com" || host.endsWith(".douyin.com")) selectPlatform("douyin");
       else if (host === "xiaohongshu.com" || host.endsWith(".xiaohongshu.com")) selectPlatform("xiaohongshu");
+      else if (host === "kuaishou.com" || host.endsWith(".kuaishou.com")) selectPlatform("kuaishou");
     } catch (_) {}
   });
 
@@ -48,23 +57,28 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  getBtn.addEventListener("click", () => {
-    getBtn.disabled = true;
-    result.value = "正在读取小红书 Cookie…";
-    status.textContent = "正在读取当前 Chrome 配置文件中的小红书 Cookie。";
-    message({ action: "getXhsCookies" }, response => {
-      getBtn.disabled = false;
-      if (!response.success) {
-        result.value = "";
-        count.textContent = "0 项";
-        status.textContent = response.message || "获取失败。";
-        return;
-      }
-      result.value = response.cookie;
-      count.textContent = `${response.count} 项`;
-      status.textContent = "已从 Chrome Cookie 存储区实时读取。";
+  function bindCookieFetcher(button, action, label) {
+    button.addEventListener("click", () => {
+      button.disabled = true;
+      result.value = `正在读取${label} Cookie…`;
+      status.textContent = `正在读取当前 Chrome 配置文件中的${label} Cookie。`;
+      message({ action }, response => {
+        button.disabled = false;
+        if (!response.success) {
+          result.value = "";
+          count.textContent = "0 项";
+          status.textContent = response.message || "获取失败。";
+          return;
+        }
+        result.value = response.cookie;
+        count.textContent = `${response.count} 项`;
+        status.textContent = "已从 Chrome Cookie 存储区实时读取。";
+      });
     });
-  });
+  }
+
+  bindCookieFetcher(xhsGetBtn, "getXhsCookies", "小红书");
+  bindCookieFetcher(ksGetBtn, "getKuaishouCookies", "快手");
 
   startBtn.addEventListener("click", () => {
     result.value = "";
@@ -121,7 +135,7 @@ document.addEventListener("DOMContentLoaded", () => {
     status.textContent = ok ? "已复制标准 Cookie 字符串。" : "复制失败，请手动复制。";
   });
 
-  // 小红书不恢复旧缓存；只有用户点击“获取”时才调用 cookies API 重新查询。
+  // 小红书与快手不恢复旧缓存；只有用户点击“获取”时才调用 cookies API 重新查询。
   if (platform === "douyin") refreshDouyinState();
 
   // 抖音捕获结果只存于当前浏览器会话。

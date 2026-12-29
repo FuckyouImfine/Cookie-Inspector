@@ -129,8 +129,8 @@ textarea:focus-visible {
 /* ---------- 平台切换 ---------- */
 .platforms {
    display: grid;
-   grid-template-columns: 1fr 1fr;
-   gap: 8px;
+   grid-template-columns: repeat(3, minmax(0, 1fr));
+   gap: 6px;
    padding: 4px;
    border: 1px solid var(--line);
    border-radius: 14px;
@@ -140,9 +140,9 @@ textarea:focus-visible {
 .platform {
    display: flex;
    align-items: center;
-   gap: 9px;
-   min-height: 50px;
-   padding: 8px 10px;
+   gap: 7px;
+   min-height: 48px;
+   padding: 7px 8px;
    border: 1px solid transparent;
    border-radius: 10px;
    background: transparent;
@@ -175,9 +175,9 @@ textarea:focus-visible {
    display: grid;
    flex: none;
    place-items: center;
-   width: 34px;
-   height: 34px;
-   border-radius: 10px;
+   width: 30px;
+   height: 30px;
+   border-radius: 9px;
    background: transparent;
    transition:
       transform 0.16s ease,
@@ -194,6 +194,9 @@ textarea:focus-visible {
 .mark.dy img {
    border-radius: 10px;
 }
+.mark.ks img {
+   border-radius: 8px;
+}
 .platform.active .mark {
    transform: scale(1.04);
 }
@@ -203,6 +206,9 @@ textarea:focus-visible {
 .mark.dy {
    box-shadow: 0 4px 10px -4px rgba(22, 26, 34, 0.45);
 }
+.mark.ks {
+   box-shadow: 0 4px 10px -4px rgba(255, 77, 0, 0.5);
+}
 
 .platform-text {
    display: flex;
@@ -211,13 +217,16 @@ textarea:focus-visible {
    line-height: 1.25;
 }
 .platform-text b {
-   font-size: 13px;
+   font-size: 12.5px;
    font-weight: 700;
 }
 .platform-text small {
    color: var(--muted);
-   font-size: 10px;
-   letter-spacing: 0.02em;
+   font-size: 9.5px;
+   letter-spacing: 0.01em;
+   white-space: nowrap;
+   overflow: hidden;
+   text-overflow: ellipsis;
 }
 
 /* ---------- 操作按钮 ---------- */
